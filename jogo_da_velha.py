@@ -103,8 +103,8 @@ class TicTacToeGUI:
 
     def create_widgets(self):
         # Config Frame
-        config_frame = tk.Frame(self.root, bg="#1E1E1E", py=10)
-        config_frame.pack(fill="x")
+        config_frame = tk.Frame(self.root, bg="#1E1E1E")
+        config_frame.pack(fill="x", pady=10)
 
         tk.Label(config_frame, text="Modo:", bg="#1E1E1E", fg="#E0E0E0", font=("Arial", 10, "bold")).grid(row=0, column=0, padx=10, pady=2, sticky="w")
         pvp_radio = tk.Radiobutton(config_frame, text="Jogador vs Jogador", variable=self.mode, value="PvP", bg="#1E1E1E", fg="#E0E0E0", selectcolor="#2D2D2D", activebackground="#1E1E1E", activeforeground="#E0E0E0", command=self.reset_game)
