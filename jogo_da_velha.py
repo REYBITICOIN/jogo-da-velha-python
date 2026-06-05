@@ -31,6 +31,15 @@ class TicTacToeLogic:
     def check_draw(self):
         return "" not in self.board and self.check_winner() is None
 
+    def print_board(self):
+        print("\nTabuleiro Atual:")
+        for i in range(0, 9, 3):
+            row = [self.board[i+j] if self.board[i+j] != "" else " " for j in range(3)]
+            print(f" {row[0]} | {row[1]} | {row[2]} ")
+            if i < 6:
+                print("---+---+---")
+        print()
+
     def get_random_move(self):
         empty_indices = [i for i, val in enumerate(self.board) if val == ""]
         if empty_indices:
@@ -191,6 +200,7 @@ class TicTacToeGUI:
         self.buttons[pos].config(text=player, state="disabled", disabledforeground=color)
         p_name = "X" if self.logic.current_player == "X" else ("O" if self.mode.get() == "PvP" else "Computador")
         self.status_label.config(text=f"Turno do {p_name}")
+        self.logic.print_board()
 
     def check_game_over(self):
         winner = self.logic.check_winner()
